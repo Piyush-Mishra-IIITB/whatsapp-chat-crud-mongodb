@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edit Chat</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">Edit Message</div>
+      <div class="topbar-subtitle">Update existing chat message</div>
+    </div>
+
+    <form action="/" method="get">
+      <button type="submit" class="back-btn">⬅ Back</button>
+    </form>
+  </div>
+
+  <div class="container">
+
+    <div class="chat-card">
+      <div class="chat-header">
+        <h3>from: <%= Content.from %></h3>
+        <h3>to: <%= Content.to %></h3>
+      </div>
+
+      <div class="meta">
+        Created: <%= Content.created_at.toString().split(" ").slice(0,4).join(" ") %>
+        | <%= Content.created_at.toString().split(" ")[4] %>
+      </div>
+    </div>
+
+    <form method="post" action="/chats/<%= Content._id %>?_method=PATCH">
+      <div class="chat-card">
+        <label for="msg" class="label">edit msg:</label>
+        <textarea name="msg" id="msg" class="textarea" rows="3" required><%= Content.msg %></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn btn-edit">✅ Update</button>
+
+        <a href="/" class="link">
+          <button type="button" class="btn btn-delete">✖ Cancel</button>
+        </a>
+      </div>
+    </form>
+
+    <div class="footer">
+      Created with ❤️ by <span>Piyush Mishra</span>
+    </div>
+
+  </div>
+
+</body>
+</html>

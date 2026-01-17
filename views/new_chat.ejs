@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Chat</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">New Chat</div>
+      <div class="topbar-subtitle">Send a new message</div>
+    </div>
+
+    <form action="/" method="get">
+      <button type="submit" class="back-btn">⬅ Back</button>
+    </form>
+  </div>
+
+  <div class="container">
+    <form action="/chats" method="post">
+
+      <div class="chat-card">
+        <label for="from" class="label">from:</label>
+        <input type="text" name="from" placeholder="Enter sender name" id="from" class="input" required />
+      </div>
+
+      <div class="chat-card">
+        <label for="to" class="label">to:</label>
+        <input type="text" name="to" placeholder="Enter receiver name" id="to" class="input" required />
+      </div>
+
+      <div class="chat-card">
+        <label for="msg" class="label">msg:</label>
+        <textarea name="msg" placeholder="Type your message..." id="msg" class="textarea" rows="3" required></textarea>
+      </div>
+
+      <button type="submit" class="new-btn full-btn">📨 Send Message</button>
+
+    </form>
+
+    <div class="footer">
+      Created with ❤️ by <span>Piyush Mishra</span>
+    </div>
+  </div>
+
+</body>
+</html>
